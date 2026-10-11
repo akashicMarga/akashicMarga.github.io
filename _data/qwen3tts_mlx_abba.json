@@ -1,0 +1,61 @@
+{
+ "method": "ABBA: base, m8, cpc, g32, then g32, cpc, m8, base; each run 100 IndicTTS-Hindi prompts x seed 0, uninstrumented speed pass, fresh process per run; RTF = mean of the two passes",
+ "device": "M5 Pro",
+ "variant": "hindi-grpo",
+ "steps": [
+  {
+   "key": "base",
+   "label": "GRPO adapter, stock mlx-audio",
+   "levers": [],
+   "status": "baseline",
+   "rtf_passes": [
+    0.30750248330478064,
+    0.3198421685179121
+   ],
+   "rtf": 0.31367232591134636
+  },
+  {
+   "key": "m8",
+   "label": "+ LoRA merged → q8",
+   "levers": [
+    "lora-merge-q8"
+   ],
+   "status": "accepted",
+   "rtf_passes": [
+    0.2337249321245571,
+    0.22294718234738561
+   ],
+   "rtf": 0.22833605723597136
+  },
+  {
+   "key": "cpc",
+   "label": "+ compiled code-predictor frame",
+   "levers": [
+    "lora-merge-q8",
+    "compile-code-pred"
+   ],
+   "status": "accepted",
+   "rtf_passes": [
+    0.2013230188956977,
+    0.20031345934540215
+   ],
+   "rtf": 0.2008182391205499
+  },
+  {
+   "key": "g32",
+   "label": "+ code predictor 4-bit g32",
+   "levers": [
+    "lora-merge-q8",
+    "cp-q4-g32",
+    "compile-code-pred"
+   ],
+   "status": "rejected",
+   "rtf_passes": [
+    0.17850625752474564,
+    0.17773265962035498
+   ],
+   "rtf": 0.1781194585725503,
+   "note": "rejected after the 300-new-sentence confirmation: DNSMOS -0.040 [95% CI -0.063,-0.015]; output audio 6-7% longer for the same text, so its RTF gain overstates wall-clock gain (1.02-1.07x)"
+  }
+ ]
+}

@@ -7,7 +7,11 @@
 OUT="/Users/akashsingh/Documents/akashicMarga.github.io/assets/images/codec-animations"
 MEDIA="/Users/akashsingh/Documents/akashicMarga.github.io/assets/animations/media/videos"
 
-# Format: "slug:ClassName"
+# Format: "slug:ClassName" or "slug:ClassName:out_dir:gif_name"
+#   slug     = script file stem (Manim writes media/videos/<slug>/...)
+#   out_dir  = optional, relative to assets/images/ (default: codec-animations)
+#   gif_name = optional, output file stem (default: slug)
+# Pass slugs as arguments to convert only those scenes.
 SCENES=(
   "waveform_to_spectrogram:WaveformToSpectrogram"
   "mel_filterbank:MelFilterbank"
@@ -19,13 +23,24 @@ SCENES=(
   "snac_multiscale:SNACMultiscale"
   "mimi_streaming:MimiStreaming"
   "gan_decoder:GANDecoder"
+  "qwen3tts_mlx_bytes_per_frame:BytesPerFrame:qwen3tts-mlx-animations:qwen3tts-mlx-F2-bytes-per-frame"
+  "qwen3tts_mlx_sync_lanes:SyncLanes:qwen3tts-mlx-animations:qwen3tts-mlx-F5-sync-lanes"
+  "qwen3tts_mlx_streaming_chunks:StreamingChunks:qwen3tts-mlx-animations:qwen3tts-mlx-F6-streaming-chunks"
 )
 
+IMAGES="$(dirname "$OUT")"
 mkdir -p "$OUT"
 
 for entry in "${SCENES[@]}"; do
-  slug="${entry%%:*}"
-  cls="${entry##*:}"
+  IFS=":" read -r slug cls out_dir gif_name <<< "$entry"
+
+  if [ "$#" -gt 0 ] && [[ " $* " != *" $slug "* ]]; then
+    continue
+  fi
+
+  dest="$OUT"
+  [ -n "$out_dir" ] && dest="$IMAGES/$out_dir"
+  mkdir -p "$dest"
 
   mp4="$MEDIA/$slug/480p15/${cls}_ManimCE_v0.19.0.mp4"
 
@@ -34,7 +49,7 @@ for entry in "${SCENES[@]}"; do
     mp4="$MEDIA/$slug/480p15/${cls}.mp4"
   fi
 
-  gif="$OUT/$slug.gif"
+  gif="$dest/${gif_name:-$slug}.gif"
 
   if [ ! -f "$mp4" ]; then
     echo "MISSING: $MEDIA/$slug/480p15/${cls}[_ManimCE_v0.19.0].mp4 — skipping"
@@ -59,5 +74,4 @@ for entry in "${SCENES[@]}"; do
 done
 
 echo ""
-echo "All GIFs written to $OUT"
-ls -lh "$OUT"/*.gif
+echo "Done."

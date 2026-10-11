@@ -18,6 +18,9 @@ linkedin_username: "akashsingh58"
 #########################################################################################
 ######### Nothing below needs to be changed (unless you know what you're doing) #########
 #########################################################################################
+url: "https://akashicmarga.github.io"
+baseurl: ""
+
 theme: "minima"
 
 kramdown:
@@ -37,6 +40,6 @@ titles_from_headings:
 defaults:
   - scope:
       path: ""
-      type: post
+      type: posts
     values:
       tags: Other
