@@ -111,6 +111,16 @@
       });
     }, { rootMargin: '0px 0px -70% 0px' });
     links.forEach(function (l) { obs.observe(l.h); });
+
+    /* Hide the list once the post's end (footer, comments) is on screen,
+       so it never sits over the footer */
+    var end = document.querySelector('.post-footer') || document.querySelector('.site-footer');
+    if (end) {
+      new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        toc.classList.toggle('toc-away', e.isIntersecting || e.boundingClientRect.top < 0);
+      }).observe(end);
+    }
   }
 
   /* ---- Reading progress ---- */

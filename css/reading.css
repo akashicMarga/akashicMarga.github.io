@@ -417,7 +417,15 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 0
     font-family: var(--sans);
     font-size: 0.8125rem;
     line-height: 1.45;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
   }
+  .toc::-webkit-scrollbar { width: 6px; }
+  .toc::-webkit-scrollbar-track { background: transparent; }
+  .toc::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 3px; }
+  /* Step aside when the comments and footer scroll into view */
+  .toc.toc-away { opacity: 0; visibility: hidden; pointer-events: none; }
   .toc-title {
     margin: 0 0 0.75rem;
     font-size: 0.6875rem;
