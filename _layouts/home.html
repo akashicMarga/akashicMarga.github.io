@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<div class="home">
+  <div class="home-intro">
+    {{ content }}
+  </div>
+
+  {%- if site.posts.size > 0 -%}
+  <h2 class="post-list-heading">{{ page.list_title | default: "Writing" }}</h2>
+  <ul class="post-list">
+    {%- for post in site.posts -%}
+    {%- assign words = post.content | strip_html | number_of_words -%}
+    {%- assign minutes = words | divided_by: 230 | plus: 1 -%}
+    <li>
+      <p class="post-meta">
+        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+        <span class="sep">·</span> {{ minutes }} min read
+      </p>
+      <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+      {%- if post.description -%}
+      <p class="post-summary">{{ post.description | strip_html | strip | truncatewords: 40 }}</p>
+      {%- endif -%}
+    </li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+</div>

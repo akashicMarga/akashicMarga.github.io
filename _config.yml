@@ -23,6 +23,28 @@ baseurl: ""
 
 theme: "minima"
 
+# Pages in the top menu (everything else stays out of it)
+header_pages:
+  - archive.md
+
+# Files that are part of the repo but not the website
+exclude:
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - .bundle
+  - vendor
+
+# Comments with giscus (https://giscus.app), stored in this repo's GitHub Discussions.
+# Comments stay hidden until category_id is filled in. To fill it:
+# turn on Discussions for this repo, install the giscus GitHub app on it,
+# then pick this repo and the category on giscus.app and copy the category ID.
+giscus:
+  repo: "akashicMarga/akashicmarga.github.io"
+  repo_id: "R_kgDOL_3nqw"
+  category: "Announcements"
+  category_id: ""
+
 kramdown:
   syntax_highlighter_opts:
     disable: true

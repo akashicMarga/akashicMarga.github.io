@@ -1,0 +1,22 @@
+/* Giscus theme for the sepia reading mode: GitHub's light theme on sepia paper.
+   Giscus loads this file from https://akashicmarga.github.io/css/giscus-sepia.css */
+@import url("https://giscus.app/themes/light.css");
+
+main {
+  --color-canvas-default: #f9f3e4;
+  --color-canvas-overlay: #f9f3e4;
+  --color-canvas-inset: #f4ecd8;
+  --color-canvas-subtle: #efe5cd;
+  --color-border-default: #dfd1b2;
+  --color-border-muted: #e8dcc2;
+  --color-fg-default: #3a2f23;
+  --color-fg-muted: #75644f;
+  --color-fg-subtle: #8a7a63;
+  --color-accent-fg: #9b3f12;
+  --color-accent-emphasis: #9b3f12;
+  --color-btn-primary-bg: #9b3f12;
+  --color-btn-primary-hover-bg: #6f2a08;
+  --color-btn-bg: #f4ecd8;
+  --color-btn-hover-bg: #efe5cd;
+  --color-btn-border: #d6c7a6;
+}

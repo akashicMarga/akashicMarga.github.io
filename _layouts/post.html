@@ -1,30 +1,51 @@
 ---
 layout: default
 ---
-<link href="/css/override.css" rel="stylesheet" type="text/css">
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 230 | plus: 1 -%}
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
 
   <header class="post-header">
+    {%- if page.categories.size > 0 -%}
+    <p class="post-kicker">{{ page.categories | join: " · " }}</p>
+    {%- endif -%}
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    {%- if page.description -%}
+    <p class="post-dek">{{ page.description | strip_html | strip }}</p>
+    {%- endif -%}
     <p class="post-meta">
+      {%- assign author = page.author | default: site.author -%}
+      {%- if author -%}
+      <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ author }}</span></span>
+      <span class="sep">·</span>
+      {%- endif -%}
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
         {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
         {{ page.date | date: date_format }}
       </time>
-      {% assign author = page.author | default: site.author %}
-      {%- if author -%}
-        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ author }}</span></span>
-      {%- endif -%}</p>
+      <span class="sep">·</span>
+      <span>{{ minutes }} min read</span>
+      {%- if site.giscus.category_id and site.giscus.category_id != "" and page.comments != false -%}
+      <span class="sep">·</span>
+      <a href="#comments">Comments</a>
+      {%- endif -%}
+    </p>
   </header>
 
-  <div class="share-links">
-    {% include sharelinks.html %}
-  </div>
+  <nav class="toc" aria-label="On this page" hidden>
+    <p class="toc-title">On this page</p>
+    <ol></ol>
+  </nav>
 
   <div class="post-content e-content" itemprop="articleBody">
     {{ content }}
-    {% include navlinks.html %}
   </div>
+
+  <footer class="post-footer">
+    {% include sharelinks.html %}
+    {% include navlinks.html %}
+    {% include comments.html %}
+  </footer>
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Giscus comments, stored in this repository's GitHub Discussions.
+  Comments stay off until site.giscus.category_id is filled in _config.yml,
+  so this file is safe to merge before Discussions is set up.
+  Turn comments off for one post with `comments: false` in its front matter.
+{%- endcomment -%}
+{%- if site.giscus.category_id and site.giscus.category_id != "" and page.comments != false -%}
+<section class="comments" id="comments" aria-label="Comments">
+  <h2 class="comments-title">Comments</h2>
+  <p class="comments-note">Sign in with GitHub to comment. Comments live in this blog's GitHub Discussions.</p>
+  <div class="giscus"
+       data-repo="{{ site.giscus.repo }}"
+       data-repo-id="{{ site.giscus.repo_id }}"
+       data-category="{{ site.giscus.category }}"
+       data-category-id="{{ site.giscus.category_id }}"
+       data-theme-sepia="{{ site.url }}/css/giscus-sepia.css"></div>
+</section>
+{%- endif -%}
