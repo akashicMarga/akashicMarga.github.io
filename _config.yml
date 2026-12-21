@@ -40,10 +40,10 @@ exclude:
 # turn on Discussions for this repo, install the giscus GitHub app on it,
 # then pick this repo and the category on giscus.app and copy the category ID.
 giscus:
-  repo: "akashicMarga/akashicmarga.github.io"
+  repo: "akashicMarga/akashicMarga.github.io"
   repo_id: "R_kgDOL_3nqw"
   category: "Announcements"
-  category_id: ""
+  category_id: "DIC_kwDOL_3nq84DN_J7"
 
 kramdown:
   syntax_highlighter_opts:

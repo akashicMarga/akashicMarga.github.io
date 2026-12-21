@@ -31,10 +31,10 @@
       'data-category': box.getAttribute('data-category'),
       'data-category-id': box.getAttribute('data-category-id'),
       'data-mapping': 'pathname',
-      'data-strict': '1',
+      'data-strict': '0',
       'data-reactions-enabled': '1',
       'data-emit-metadata': '0',
-      'data-input-position': 'top',
+      'data-input-position': 'bottom',
       'data-lang': 'en',
       'data-loading': 'lazy',
       'data-theme': giscusTheme(currentMode())
